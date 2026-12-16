@@ -2,10 +2,11 @@
 
 > 个人数字档案馆 · Think. Build. Document. Grow.
 
-**状态：** ✅ V1.0 已完成并上线
+**状态：** ✅ V1.1 已完成并上线（首页视觉重构）
 
 - **在线地址：** https://hedgehog-98.github.io/hedgehog-archive/
 - **仓库地址：** https://github.com/Hedgehog-98/hedgehog-archive
+- **本地推送：** 已切换 SSH（`git@github.com:...`），使用个人专用密钥，可直接 `git push`
 
 个人数字档案馆，用于长期记录和展示个人知识、项目作品、思考与成长经历。基于 Astro 静态站点生成，通过 GitHub Pages 发布。
 
