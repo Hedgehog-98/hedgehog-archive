@@ -1,4 +1,5 @@
 ---
+import { ClientRouter } from 'astro:transitions';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { site, withBase } from '../utils/site';
@@ -28,6 +29,7 @@ const ogImageUrl = ogImage ? new URL(ogImage.replace(/^\//, ''), Astro.site).hre
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <ClientRouter />
     <link rel="icon" type="image/svg+xml" href={withBase('favicon.svg')} />
     <link rel="canonical" href={canonical} />
     <meta name="generator" content={Astro.generator} />
@@ -52,13 +54,13 @@ const ogImageUrl = ogImage ? new URL(ogImage.replace(/^\//, ''), Astro.site).hre
     {ogImageUrl && <meta name="twitter:image" content={ogImageUrl} />}
   </head>
   <body>
-    <div data-pagefind-ignore>
+    <div data-pagefind-ignore transition:animate="fade">
       <Header currentPath={currentPath} />
     </div>
-    <main data-pagefind-body>
+    <main data-pagefind-body transition:animate="fade">
       <slot />
     </main>
-    <div data-pagefind-ignore>
+    <div data-pagefind-ignore transition:persist="site-footer">
       <Footer />
     </div>
   </body>

@@ -3,6 +3,8 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ArticleRow from '../components/ArticleRow.astro';
 import ProjectCard from '../components/ProjectCard.astro';
+import ArchiveClock from '../components/islands/ArchiveClock';
+import CountUp from '../components/islands/CountUp';
 import { withBase, site } from '../utils/site';
 
 const projects = (await getCollection('projects', ({ data }) => !data.draft)).sort(
@@ -25,8 +27,11 @@ const recentJournal = journal.slice(0, 4);
     <!-- Hero -->
     <section class="hero">
       <div class="hero__content">
-        <span class="eyebrow eyebrow--accent hero__eyebrow">001 / PERSONAL ARCHIVE</span>
-        <h1 class="display hero__title">
+        <div class="hero__topline">
+          <span class="eyebrow eyebrow--accent hero__eyebrow">001 / PERSONAL ARCHIVE</span>
+          <ArchiveClock client:load />
+        </div>
+        <h1 class="display hero__title" transition:name="section-title" transition:animate="fade">
           思考、创造，
           <br />
           <em>记录</em>、成长。
@@ -47,22 +52,10 @@ const recentJournal = journal.slice(0, 4);
           </a>
         </div>
         <div class="hero__meta">
-          <div class="hero__meta-item">
-            <span class="hero__meta-num">{String(projects.length).padStart(2, '0')}</span>
-            <span class="caption">项目 / PROJECTS</span>
-          </div>
-          <div class="hero__meta-item">
-            <span class="hero__meta-num">{String(knowledge.length).padStart(2, '0')}</span>
-            <span class="caption">文章 / NOTES</span>
-          </div>
-          <div class="hero__meta-item">
-            <span class="hero__meta-num">{String(journal.length).padStart(2, '0')}</span>
-            <span class="caption">日志 / LOGS</span>
-          </div>
-          <div class="hero__meta-item">
-            <span class="hero__meta-num">04</span>
-            <span class="caption">栏目 / SECTIONS</span>
-          </div>
+          <CountUp value={projects.length} label="项目 / PROJECTS" client:visible />
+          <CountUp value={knowledge.length} label="文章 / NOTES" client:visible />
+          <CountUp value={journal.length} label="日志 / LOGS" client:visible />
+          <CountUp value={4} label="栏目 / SECTIONS" client:visible />
         </div>
       </div>
 

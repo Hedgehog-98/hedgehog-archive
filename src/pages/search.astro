@@ -39,24 +39,7 @@ const searchBase = withBase('');
 </BaseLayout>
 
 <script define:vars={{ base: searchBase }}>
-  const input = document.getElementById('search-input');
-  const statusEl = document.getElementById('search-status');
-  const resultsEl = document.getElementById('search-results');
-
   let pagefind = null;
-
-  async function init() {
-    try {
-      const mod = await import(/* @vite-ignore */ `${base}pagefind/pagefind.js`);
-      pagefind = mod.default ?? mod;
-      await pagefind.init();
-      statusEl.textContent = '索引已就绪，输入关键词开始搜索。';
-      input.disabled = false;
-    } catch (e) {
-      statusEl.textContent = '搜索索引不可用（请确认已执行构建）。';
-      console.error('Pagefind init failed', e);
-    }
-  }
 
   function escapeHtml(str) {
     return String(str).replace(
@@ -72,43 +55,68 @@ const searchBase = withBase('');
     );
   }
 
-  let timer;
-  async function doSearch(q) {
-    if (!pagefind || !q.trim()) {
-      resultsEl.innerHTML = '';
-      statusEl.textContent = pagefind ? '输入关键词开始搜索。' : '索引未就绪。';
-      return;
+  function setup() {
+    const input = document.getElementById('search-input');
+    const statusEl = document.getElementById('search-status');
+    const resultsEl = document.getElementById('search-results');
+    if (!input || !statusEl || !resultsEl) return;
+
+    let timer;
+    async function doSearch(q) {
+      if (!pagefind || !q.trim()) {
+        resultsEl.innerHTML = '';
+        statusEl.textContent = pagefind ? '输入关键词开始搜索。' : '索引未就绪。';
+        return;
+      }
+      statusEl.textContent = '搜索中…';
+      const res = await pagefind.search(q);
+      statusEl.textContent = `找到 ${res.results.length} 条结果`;
+      if (res.results.length === 0) {
+        resultsEl.innerHTML = '<p class="search-empty">没有找到相关内容，换个关键词试试。</p>';
+        return;
+      }
+      const top = res.results.slice(0, 20);
+      const dataList = await Promise.all(top.map((r) => r.data()));
+      resultsEl.innerHTML = dataList
+        .map((d) => {
+          const url = d.url.replace(/^\/?/, '').replace(/^hedgehog-archive\//, '');
+          const href = `${base}${url}`;
+          const title = d.meta?.title || '未命名';
+          const excerpt = (d.excerpt || '')
+            .replace(/<mark>/g, '<mark>')
+            .replace(/<\/mark>/g, '</mark>');
+          return `<article class="search-result">
+            <h3 class="search-result__title"><a href="${href}">${escapeHtml(title)}</a></h3>
+            <p class="search-result__excerpt">${excerpt}</p>
+          </article>`;
+        })
+        .join('');
     }
-    statusEl.textContent = '搜索中…';
-    const res = await pagefind.search(q);
-    statusEl.textContent = `找到 ${res.results.length} 条结果`;
-    if (res.results.length === 0) {
-      resultsEl.innerHTML = '<p class="search-empty">没有找到相关内容，换个关键词试试。</p>';
-      return;
+
+    input.disabled = true;
+    input.addEventListener('input', (e) => {
+      clearTimeout(timer);
+      timer = setTimeout(() => doSearch(e.target.value), 250);
+    });
+
+    if (!pagefind) {
+      import(/* @vite-ignore */ `${base}pagefind/pagefind.js`)
+        .then(async (mod) => {
+          pagefind = mod.default ?? mod;
+          await pagefind.init();
+          statusEl.textContent = '索引已就绪，输入关键词开始搜索。';
+          input.disabled = false;
+        })
+        .catch((e) => {
+          statusEl.textContent = '搜索索引不可用（请确认已执行构建）。';
+          console.error('Pagefind init failed', e);
+        });
+    } else {
+      statusEl.textContent = '索引已就绪，输入关键词开始搜索。';
+      input.disabled = false;
     }
-    const top = res.results.slice(0, 20);
-    const dataList = await Promise.all(top.map((r) => r.data()));
-    resultsEl.innerHTML = dataList
-      .map((d) => {
-        const url = d.url.replace(/^\/?/, '').replace(/^hedgehog-archive\//, '');
-        const href = `${base}${url}`;
-        const title = d.meta?.title || '未命名';
-        const excerpt = (d.excerpt || '')
-          .replace(/<mark>/g, '<mark>')
-          .replace(/<\/mark>/g, '</mark>');
-        return `<article class="search-result">
-          <h3 class="search-result__title"><a href="${href}">${escapeHtml(title)}</a></h3>
-          <p class="search-result__excerpt">${excerpt}</p>
-        </article>`;
-      })
-      .join('');
   }
 
-  input.disabled = true;
-  input.addEventListener('input', (e) => {
-    clearTimeout(timer);
-    timer = setTimeout(() => doSearch(e.target.value), 250);
-  });
-
-  init();
+  // 兼容 Astro View Transitions：astro:page-load 在首次加载与每次软导航后都会触发
+  document.addEventListener('astro:page-load', setup);
 </script>

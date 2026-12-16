@@ -352,10 +352,45 @@ ol {
 .hero__content {
   min-width: 0;
 }
+.hero__topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  flex-wrap: wrap;
+}
 .hero__eyebrow {
   display: inline-block;
   padding-bottom: 0.75rem;
   border-bottom: var(--rule-strong) solid var(--accent);
+}
+/* ArchiveClock island — client:load */
+.island-clock {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 0;
+  background: transparent;
+  padding: 0.35rem 0;
+  font-family: var(--font-mono);
+  font-size: var(--fs-caption);
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.2s var(--ease);
+}
+.island-clock:hover {
+  color: var(--accent);
+}
+.island-clock__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex: none;
+}
+.island-clock__time {
+  font-variant-numeric: tabular-nums;
 }
 .hero__title {
   margin-block: var(--sp-3) var(--sp-3);
@@ -1323,5 +1358,48 @@ ol {
   }
   .fact-list {
     grid-template-columns: 6rem 1fr;
+  }
+}
+
+/* ============================================================
+   View Transitions (Astro ClientRouter)
+   克制的淡入 + 轻微上移；命名元素（Hero 标题）横向滑入
+   ============================================================ */
+@keyframes hh-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+::view-transition-old(root) {
+  animation: 140ms ease both hh-fade-in reverse;
+}
+::view-transition-new(root) {
+  animation: 260ms ease both hh-fade-in;
+}
+::view-transition-old(section-title) {
+  animation: 140ms ease both hh-fade-in reverse;
+}
+::view-transition-new(section-title) {
+  animation: 320ms cubic-bezier(0.22, 1, 0.36, 1) both hh-slide-in;
+}
+@keyframes hh-slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root),
+  ::view-transition-old(section-title),
+  ::view-transition-new(section-title) {
+    animation: none;
   }
 }
