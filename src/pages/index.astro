@@ -15,25 +15,25 @@ const journal = (await getCollection('journal', ({ data }) => !data.draft)).sort
   (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
 );
 
-const featuredProjects = projects.filter((p) => p.data.featured).slice(0, 3);
+const featuredProjects = projects.filter((p) => p.data.featured).slice(0, 2);
 const latestArticles = knowledge.slice(0, 5);
-const recentJournal = journal.slice(0, 3);
+const recentJournal = journal.slice(0, 4);
 ---
 
 <BaseLayout title={site.name} description={site.description} currentPath="/">
   <div class="wrap">
     <!-- Hero -->
     <section class="hero">
-      <div>
-        <span class="eyebrow eyebrow--accent">Personal Digital Archive · 001</span>
+      <div class="hero__content">
+        <span class="eyebrow eyebrow--accent hero__eyebrow">001 / PERSONAL ARCHIVE</span>
         <h1 class="display hero__title">
-          思考、创造
+          思考、创造，
           <br />
           <em>记录</em>、成长。
         </h1>
         <p class="lead hero__lead">
           这里是 {site.name}
-          ——一座长期经营的个人数字档案馆。把散落的知识、作品、思考与成长，收拢到一个稳定的地方。
+          ——一座长期经营的个人数字档案馆。把散落的知识、作品、思考与成长，收纳到一个稳定的地方。
         </p>
         <div class="hero__actions">
           <a class="btn btn--solid" href={withBase('projects/')}>
@@ -43,35 +43,54 @@ const recentJournal = journal.slice(0, 3);
             </svg>
           </a>
           <a class="btn" href={withBase('about/')}>
-            关于我
+            关于档案馆
           </a>
         </div>
         <div class="hero__meta">
           <div class="hero__meta-item">
             <span class="hero__meta-num">{String(projects.length).padStart(2, '0')}</span>
-            <span class="caption">项目</span>
+            <span class="caption">项目 / PROJECTS</span>
           </div>
           <div class="hero__meta-item">
             <span class="hero__meta-num">{String(knowledge.length).padStart(2, '0')}</span>
-            <span class="caption">文章</span>
+            <span class="caption">文章 / NOTES</span>
           </div>
           <div class="hero__meta-item">
             <span class="hero__meta-num">{String(journal.length).padStart(2, '0')}</span>
-            <span class="caption">日志</span>
+            <span class="caption">日志 / LOGS</span>
           </div>
           <div class="hero__meta-item">
             <span class="hero__meta-num">04</span>
-            <span class="caption">栏目</span>
+            <span class="caption">栏目 / SECTIONS</span>
           </div>
         </div>
       </div>
-      <div class="hero__art">
-        <img src={withBase('logo/hedgehog-master.svg')} alt="刺猬几何标志" />
+
+      <!-- Brand visual panel: mark + auxiliary geometry -->
+      <div class="hero__panel" aria-hidden="true">
+        <div class="hero__panel-grid"></div>
+        <span class="hero__panel-axis hero__panel-axis--h"></span>
+        <span class="hero__panel-axis hero__panel-axis--v"></span>
+        <span class="hero__panel-ring hero__panel-ring--outer"></span>
+        <span class="hero__panel-ring hero__panel-ring--inner"></span>
+        <span class="hero__panel-mark-ring"></span>
+        <span class="hero__panel-corner hero__panel-corner--tl"></span>
+        <span class="hero__panel-corner hero__panel-corner--tr"></span>
+        <span class="hero__panel-corner hero__panel-corner--bl"></span>
+        <span class="hero__panel-corner hero__panel-corner--br"></span>
+        <img class="hero__panel-mark" src={withBase('logo/hedgehog-master.svg')} alt="" />
+        <span class="hero__panel-tag hero__panel-tag--tl">FIG. 01 — MARK</span>
+        <span class="hero__panel-tag hero__panel-tag--br">GEOMETRIC / 420 · 420</span>
+        <span class="hero__panel-label">
+          HEDGEHOG
+          <br />
+          ARCHIVE
+        </span>
       </div>
     </section>
 
     <!-- Featured projects -->
-    <section class="section">
+    <section class="section section--home">
       <div class="section-head">
         <div>
           <span class="section-index">01 / SELECTED WORK</span>
@@ -83,7 +102,7 @@ const recentJournal = journal.slice(0, 3);
           全部项目 →
         </a>
       </div>
-      <div class="grid-3">
+      <div class="grid-2 featured-grid">
         {featuredProjects.map((p) => (
           <ProjectCard
             title={p.data.title}
@@ -99,7 +118,7 @@ const recentJournal = journal.slice(0, 3);
     </section>
 
     <!-- Latest knowledge -->
-    <section class="section">
+    <section class="section section--home">
       <div class="section-head">
         <div>
           <span class="section-index">02 / KNOWLEDGE</span>
@@ -111,7 +130,7 @@ const recentJournal = journal.slice(0, 3);
           全部文章 →
         </a>
       </div>
-      <div>
+      <div class="article-list">
         {latestArticles.map((a) => (
           <ArticleRow
             title={a.data.title}
@@ -125,8 +144,8 @@ const recentJournal = journal.slice(0, 3);
       </div>
     </section>
 
-    <!-- Recent journal -->
-    <section class="section">
+    <!-- Recent journal: compact editorial timeline -->
+    <section class="section section--home">
       <div class="section-head">
         <div>
           <span class="section-index">03 / FIELD NOTES</span>
@@ -138,21 +157,20 @@ const recentJournal = journal.slice(0, 3);
           全部日志 →
         </a>
       </div>
-      <div class="grid-3">
+      <div class="journal-timeline">
         {recentJournal.map((j) => (
-          <article class="card">
-            <span class="eyebrow eyebrow--accent">{j.data.mood ?? '随手记'}</span>
-            <h3 class="card__title">
-              <a href={withBase(`journal/${j.id}/`)}>{j.data.title}</a>
-            </h3>
-            <p class="card__desc">{j.data.description}</p>
-            <div class="card__foot">
-              <time class="caption" datetime={j.data.date.toISOString().slice(0, 10)}>
-                {j.data.date.toISOString().slice(0, 10)}
-              </time>
-              <a class="caption link" href={withBase(`journal/${j.id}/`)}>
-                阅读 →
-              </a>
+          <article class="journal-entry">
+            <time class="journal-entry__date" datetime={j.data.date.toISOString().slice(0, 10)}>
+              {j.data.date.toISOString().slice(0, 10)}
+            </time>
+            <div class="journal-entry__body">
+              <div class="journal-entry__top">
+                <h3 class="journal-entry__title">
+                  <a href={withBase(`journal/${j.id}/`)}>{j.data.title}</a>
+                </h3>
+                <span class="badge badge--accent journal__status">{j.data.mood ?? '随手记'}</span>
+              </div>
+              <p class="journal-entry__desc">{j.data.description}</p>
             </div>
           </article>
         ))}

@@ -6,7 +6,7 @@ category: '工具与工程'
 tags: ['Astro', 'TypeScript', '个人网站']
 status: '进行中'
 featured: true
-cover: '/brand/cover-project-a.svg'
+cover: '/brand/cover-project-hedgehog.svg'
 stack: ['Astro', 'TypeScript', 'Markdown', 'GitHub Actions']
 draft: false
 ---

@@ -1,26 +1,27 @@
 /* ============================================================
    Hedgehog Archive — Design Tokens
    全站唯一色彩 / 字体 / 间距 / 网格来源
-   方案：A · 经典档案 Classic Archive（与 C 主标砖红一致）
+   V1.1：Swiss Editorial × Japanese Archive × Modern Creative Studio
    ============================================================ */
 :root {
-  /* —— 6 色令牌 —— */
-  --paper: #f6f4ef; /* 主背景 */
-  --ink: #222222; /* 主文字 / 主结构 */
-  --muted: #89867f; /* 次要文字 */
-  --line: #ddd9d1; /* 分割线 / 网格 */
-  --accent: #b65c43; /* 品牌强调，克制点缀 <5% */
-  --surface: #ffffff; /* 内容反差面 */
+  /* —— 色彩令牌 —— */
+  --paper: #f5f4ed; /* 主背景 */
+  --card: #fbfaf6; /* 卡片面 */
+  --surface: #fbfaf6; /* 内容反差面 */
+  --ink: #252522; /* 主文字 / 主结构 */
+  --muted: #77766f; /* 次级文字（对比度 ≥ 4.5:1） */
+  --line: #d9d7ce; /* 分割线 / 网格 */
+  --accent: #b9654e; /* 品牌强调 · 砖红 */
 
-  /* —— 字体 —— */
+  /* —— 字体（系统字体栈 + 字体族声明，不引入外部依赖）—— */
   --font-sans:
-    'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif;
-  --font-serif: 'Georgia', 'Noto Serif SC', 'Songti SC', 'STSong', serif;
-  --font-mono: 'SFMono-Regular', 'JetBrains Mono', 'Menlo', 'Consolas', monospace;
+    'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, -apple-system, 'Inter', sans-serif;
+  --font-serif: 'Noto Serif SC', 'Songti SC', 'STSong', 'Georgia', serif;
+  --font-mono: 'JetBrains Mono', 'SFMono-Regular', 'Menlo', 'Consolas', monospace;
 
   /* —— 字号层级（字号 / 行高）—— */
-  --fs-display: 3.25rem; /* 52 */
-  --lh-display: 1.15;
+  --fs-display: 3.75rem; /* 60 */
+  --lh-display: 1.12;
   --fs-h1: 2.625rem; /* 42 */
   --lh-h1: 1.2;
   --fs-h2: 2rem; /* 32 */
@@ -28,9 +29,9 @@
   --fs-h3: 1.375rem; /* 22 */
   --lh-h3: 1.35;
   --fs-body: 1.125rem; /* 18 */
-  --lh-body: 1.6; /* 28.8 */
-  --fs-caption: 0.8125rem; /* 13 */
+  --lh-body: 1.6;
   --fs-small: 0.9375rem; /* 15 */
+  --fs-caption: 0.8125rem; /* 13 */
 
   /* —— 间距（8 / 16 / 24 / 40 / 64 / 96）—— */
   --sp-1: 0.5rem;
@@ -39,28 +40,31 @@
   --sp-4: 2.5rem;
   --sp-5: 4rem;
   --sp-6: 6rem;
+  --home-section-gap: 4rem; /* 首页分区间距（压缩默认 6rem） */
 
   /* —— 布局 —— */
   --max-width: 1200px; /* 主体内容最大宽度 */
   --text-width: 44rem; /* 舒适阅读宽度 */
   --gutter: 1rem; /* 12 栏 gutter 16px */
 
-  /* —— 结构线 —— */
+  /* —— 结构 —— */
+  --radius: 0; /* Swiss / Archive：零圆角 */
   --rule-thin: 1px;
   --rule-strong: 2px;
   --rule-accent: 4px;
 
-  /* —— 动效（克制）—— */
+  /* —— 动效 —— */
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @media (max-width: 640px) {
   :root {
-    --fs-display: 2.375rem;
-    --fs-h1: 2rem;
-    --fs-h2: 1.625rem;
-    --fs-body: 1rem;
+    --fs-display: 2.625rem; /* 42 */
+    --fs-h1: 2rem; /* 32 */
+    --fs-h2: 1.625rem; /* 26 */
+    --fs-body: 1rem; /* 16 */
     --sp-6: 4rem;
     --sp-5: 3rem;
+    --home-section-gap: 3rem;
   }
 }

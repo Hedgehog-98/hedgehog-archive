@@ -6,7 +6,7 @@ category: '产品实验'
 tags: ['产品', '小程序', '可视化']
 status: '实验中'
 featured: true
-cover: '/brand/cover-project-b.svg'
+cover: '/brand/cover-project-skill-atlas.svg'
 stack: ['小程序', '可视化', '产品设计']
 draft: false
 ---

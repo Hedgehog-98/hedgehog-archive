@@ -6,7 +6,19 @@ const year = new Date().getFullYear();
 <footer class="site-footer">
   <div class="wrap">
     <div class="site-footer__top">
-      <div>
+      <div class="site-footer__brand">
+        <div class="site-footer__brandhead">
+          <img
+            class="site-footer__mark"
+            src={withBase('logo/hedgehog-master.svg')}
+            alt=""
+            aria-hidden="true"
+          />
+          <span class="site-footer__wordmark">
+            <span class="site-footer__name">HEDGEHOG ARCHIVE</span>
+            <span class="caption">PERSONAL DIGITAL ARCHIVE</span>
+          </span>
+        </div>
         <p class="site-footer__motto">{site.motto}</p>
         <p class="caption" style="margin-top:1rem;max-width:34ch;">
           一座长期经营的个人数字档案馆，记录知识、作品、思考与成长。
