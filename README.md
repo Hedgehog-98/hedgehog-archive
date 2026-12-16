@@ -2,11 +2,14 @@
 
 > 个人数字档案馆 · Think. Build. Document. Grow.
 
-**状态：** 阶段 A（项目初始化与技术验证）— 进行中
+**状态：** ✅ V1.0 已完成并上线
+
+- **在线地址：** https://hedgehog-98.github.io/hedgehog-archive/
+- **仓库地址：** https://github.com/Hedgehog-98/hedgehog-archive
 
 个人数字档案馆，用于长期记录和展示个人知识、项目作品、思考与成长经历。基于 Astro 静态站点生成，通过 GitHub Pages 发布。
 
-详细需求见任务书与 PRD（存放于资料库 `Hedgehog Archive/` 分类）。
+详细需求见任务书与 PRD（存放于资料库 `Hedgehog Archive/` 分类）。完成说明见资料库 `Hedgehog Archive-网站搭建完成与部署说明.md`。
 
 ## 技术栈
 
