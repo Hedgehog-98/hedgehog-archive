@@ -1,0 +1,76 @@
+---
+import { navItems, withBase } from '../utils/site';
+const { currentPath = '' } = Astro.props;
+
+function isActive(href: string): boolean {
+  const target = href.replace(/\/$/, '');
+  if (!target) return currentPath === '' || currentPath === '/';
+  return currentPath === target || currentPath.startsWith(target + '/');
+}
+---
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href={withBase('/')} aria-label="Hedgehog Archive 首页">
+      <img
+        class="brand__mark"
+        src={withBase('logo/hedgehog-master.svg')}
+        alt=""
+        aria-hidden="true"
+      />
+      <span class="brand__text">
+        <span class="brand__name">HEDGEHOG</span>
+        <span class="brand__sub">ARCHIVE</span>
+      </span>
+    </a>
+
+    <nav class="nav" id="primary-nav" aria-label="主导航">
+      <div class="nav__links">
+        {navItems.map((item) => (
+          <a
+            class="nav__link"
+            href={withBase(item.href)}
+            aria-current={isActive(item.href) ? 'page' : undefined}
+          >
+            {item.label}
+          </a>
+        ))}
+      </div>
+      <a class="nav__search" href={withBase('search/')} aria-label="搜索">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          width="15"
+          height="15"
+        >
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="m20 20-3.5-3.5"></path>
+        </svg>
+        <span>搜索</span>
+      </a>
+      <button
+        class="nav__toggle"
+        id="nav-toggle"
+        aria-label="打开菜单"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M4 7h16M4 12h16M4 17h16"></path>
+        </svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggle = document.getElementById('nav-toggle');
+  const nav = document.getElementById('primary-nav');
+  toggle?.addEventListener('click', () => {
+    const open = nav?.classList.toggle('nav--open');
+    toggle.setAttribute('aria-expanded', String(Boolean(open)));
+    toggle.setAttribute('aria-label', open ? '关闭菜单' : '打开菜单');
+  });
+</script>

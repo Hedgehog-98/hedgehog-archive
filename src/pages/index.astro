@@ -1,0 +1,162 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ArticleRow from '../components/ArticleRow.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { withBase, site } from '../utils/site';
+
+const projects = (await getCollection('projects', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+const knowledge = (await getCollection('knowledge', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+const journal = (await getCollection('journal', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+
+const featuredProjects = projects.filter((p) => p.data.featured).slice(0, 3);
+const latestArticles = knowledge.slice(0, 5);
+const recentJournal = journal.slice(0, 3);
+---
+
+<BaseLayout title={site.name} description={site.description} currentPath="/">
+  <div class="wrap">
+    <!-- Hero -->
+    <section class="hero">
+      <div>
+        <span class="eyebrow eyebrow--accent">Personal Digital Archive · 001</span>
+        <h1 class="display hero__title">
+          思考、创造
+          <br />
+          <em>记录</em>、成长。
+        </h1>
+        <p class="lead hero__lead">
+          这里是 {site.name}
+          ——一座长期经营的个人数字档案馆。把散落的知识、作品、思考与成长，收拢到一个稳定的地方。
+        </p>
+        <div class="hero__actions">
+          <a class="btn btn--solid" href={withBase('projects/')}>
+            浏览项目
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M5 12h14M13 6l6 6-6 6"></path>
+            </svg>
+          </a>
+          <a class="btn" href={withBase('about/')}>
+            关于我
+          </a>
+        </div>
+        <div class="hero__meta">
+          <div class="hero__meta-item">
+            <span class="hero__meta-num">{String(projects.length).padStart(2, '0')}</span>
+            <span class="caption">项目</span>
+          </div>
+          <div class="hero__meta-item">
+            <span class="hero__meta-num">{String(knowledge.length).padStart(2, '0')}</span>
+            <span class="caption">文章</span>
+          </div>
+          <div class="hero__meta-item">
+            <span class="hero__meta-num">{String(journal.length).padStart(2, '0')}</span>
+            <span class="caption">日志</span>
+          </div>
+          <div class="hero__meta-item">
+            <span class="hero__meta-num">04</span>
+            <span class="caption">栏目</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero__art">
+        <img src={withBase('logo/hedgehog-master.svg')} alt="刺猬几何标志" />
+      </div>
+    </section>
+
+    <!-- Featured projects -->
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <span class="section-index">01 / SELECTED WORK</span>
+          <h2 class="h2" style="margin-top:.5rem;">
+            精选项目
+          </h2>
+        </div>
+        <a class="caption link" href={withBase('projects/')}>
+          全部项目 →
+        </a>
+      </div>
+      <div class="grid-3">
+        {featuredProjects.map((p) => (
+          <ProjectCard
+            title={p.data.title}
+            description={p.data.description}
+            href={`projects/${p.id}/`}
+            category={p.data.category}
+            status={p.data.status}
+            cover={p.data.cover}
+            stack={p.data.stack}
+          />
+        ))}
+      </div>
+    </section>
+
+    <!-- Latest knowledge -->
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <span class="section-index">02 / KNOWLEDGE</span>
+          <h2 class="h2" style="margin-top:.5rem;">
+            最新文章
+          </h2>
+        </div>
+        <a class="caption link" href={withBase('knowledge/')}>
+          全部文章 →
+        </a>
+      </div>
+      <div>
+        {latestArticles.map((a) => (
+          <ArticleRow
+            title={a.data.title}
+            description={a.data.description}
+            href={`knowledge/${a.id}/`}
+            date={a.data.date}
+            category={a.data.category}
+            tags={a.data.tags}
+          />
+        ))}
+      </div>
+    </section>
+
+    <!-- Recent journal -->
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <span class="section-index">03 / FIELD NOTES</span>
+          <h2 class="h2" style="margin-top:.5rem;">
+            最近动态
+          </h2>
+        </div>
+        <a class="caption link" href={withBase('journal/')}>
+          全部日志 →
+        </a>
+      </div>
+      <div class="grid-3">
+        {recentJournal.map((j) => (
+          <article class="card">
+            <span class="eyebrow eyebrow--accent">{j.data.mood ?? '随手记'}</span>
+            <h3 class="card__title">
+              <a href={withBase(`journal/${j.id}/`)}>{j.data.title}</a>
+            </h3>
+            <p class="card__desc">{j.data.description}</p>
+            <div class="card__foot">
+              <time class="caption" datetime={j.data.date.toISOString().slice(0, 10)}>
+                {j.data.date.toISOString().slice(0, 10)}
+              </time>
+              <a class="caption link" href={withBase(`journal/${j.id}/`)}>
+                阅读 →
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>

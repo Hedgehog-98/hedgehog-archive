@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../utils/site';
+---
+
+<BaseLayout title="页面未找到" description="404 — 这个页面不存在或已被移动。" currentPath="404">
+  <div class="wrap">
+    <div class="notfound">
+      <span class="notfound__code">404</span>
+      <h1 class="h1 notfound__title">这里什么都没有。</h1>
+      <p class="muted" style="margin-block:1rem 2rem;">
+        这个页面不存在，或者已经被移动到了别处。
+      </p>
+      <div class="hero__actions">
+        <a class="btn btn--solid" href={withBase('/')}>
+          返回首页
+        </a>
+        <a class="btn" href={withBase('search/')}>
+          搜索内容
+        </a>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

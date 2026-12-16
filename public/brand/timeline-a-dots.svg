@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 170" width="1200" height="170" role="img" aria-label="时间轴A-圆点">
+  <style>
+    :root{--paper:#F6F4EF;--ink:#222222;--muted:#89867F;--line:#DDD9D1;--accent:#B65C43;--white:#FFFFFF;}
+    .paper{fill:var(--paper);} .ink-s{fill:none;stroke:var(--ink);}
+    .line-s{fill:none;stroke:var(--line);} .muted-s{fill:none;stroke:var(--muted);}
+    .accent-s{fill:none;stroke:var(--accent);} .ink-f{fill:var(--ink);}
+    .accent-f{fill:var(--accent);} .muted-f{fill:var(--muted);} .line-f{fill:var(--line);}
+  </style>
+
+  <rect class="paper" width="1200" height="170"/>
+  <line class="ink-s" x1="120" y1="90" x2="1080" y2="90" stroke-width="2"/>
+  <circle class="ink-f" cx="160" cy="90" r="12"/>
+  <line class="line-s" x1="160" y1="50" x2="160" y2="72" stroke-width="1"/>
+  <circle class="ink-s" cx="380" cy="90" r="10" stroke-width="2"/>
+  <line class="line-s" x1="380" y1="50" x2="380" y2="72" stroke-width="1"/>
+  <circle class="ink-f" cx="600" cy="90" r="12"/>
+  <line class="line-s" x1="600" y1="50" x2="600" y2="72" stroke-width="1"/>
+  <circle class="ink-s" cx="820" cy="90" r="10" stroke-width="2"/>
+  <line class="line-s" x1="820" y1="50" x2="820" y2="72" stroke-width="1"/>
+  <circle class="accent-f" cx="1040" cy="90" r="12"/>
+  <line class="line-s" x1="1040" y1="50" x2="1040" y2="72" stroke-width="1"/>
+  <line class="muted-s" x1="120" y1="130" x2="1080" y2="130" stroke-width="1"/>
+</svg>

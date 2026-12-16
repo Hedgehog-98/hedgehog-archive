@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 170" width="1200" height="170" role="img" aria-label="时间轴B-方块">
+  <style>
+    :root{--paper:#F6F4EF;--ink:#222222;--muted:#89867F;--line:#DDD9D1;--accent:#B65C43;--white:#FFFFFF;}
+    .paper{fill:var(--paper);} .ink-s{fill:none;stroke:var(--ink);}
+    .line-s{fill:none;stroke:var(--line);} .muted-s{fill:none;stroke:var(--muted);}
+    .accent-s{fill:none;stroke:var(--accent);} .ink-f{fill:var(--ink);}
+    .accent-f{fill:var(--accent);} .muted-f{fill:var(--muted);} .line-f{fill:var(--line);}
+  </style>
+
+  <rect class="paper" width="1200" height="170"/>
+  <line class="muted-s" x1="120" y1="90" x2="1080" y2="90" stroke-width="1"/>
+  <rect class="ink-f" x="169" y="79" width="22" height="22"/>
+  <line class="line-s" x1="180" y1="101" x2="180" y2="126" stroke-width="1"/>
+  <rect class="line-f" x="409" y="79" width="22" height="22"/>
+  <line class="line-s" x1="420" y1="101" x2="420" y2="126" stroke-width="1"/>
+  <rect class="ink-f" x="649" y="79" width="22" height="22"/>
+  <line class="line-s" x1="660" y1="101" x2="660" y2="126" stroke-width="1"/>
+  <rect class="accent-f" x="889" y="79" width="22" height="22"/>
+  <line class="line-s" x1="900" y1="101" x2="900" y2="126" stroke-width="1"/>
+  <rect class="ink-f" x="1049" y="79" width="22" height="22"/>
+  <line class="line-s" x1="1060" y1="101" x2="1060" y2="126" stroke-width="1"/>
+  <line class="ink-s" x1="120" y1="90" x2="1060" y2="90" stroke-width="2"/>
+</svg>

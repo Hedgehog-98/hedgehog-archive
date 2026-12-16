@@ -1,0 +1,160 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { withBase, site } from '../../utils/site';
+import { formatDateDots } from '../../utils/date';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('knowledge', ({ data }) => !data.draft);
+  return entries.map((entry) => ({
+    params: { id: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+const d = entry.data;
+
+const all = (await getCollection('knowledge', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+const idx = all.findIndex((p) => p.id === entry.id);
+const prev = idx > 0 ? all[idx - 1] : undefined;
+const next = idx < all.length - 1 ? all[idx + 1] : undefined;
+
+// 相关文章：同分类优先，其次按共享标签
+const related = all
+  .filter((p) => p.id !== entry.id)
+  .map((p) => ({
+    entry: p,
+    score:
+      (p.data.category === d.category ? 2 : 0) +
+      p.data.tags.filter((t) => d.tags.includes(t)).length,
+  }))
+  .filter((x) => x.score > 0)
+  .sort((a, b) => b.score - a.score)
+  .slice(0, 3)
+  .map((x) => x.entry);
+---
+
+<BaseLayout
+  title={d.title}
+  description={d.description}
+  currentPath={`knowledge/${entry.id}`}
+  ogImage={d.cover}
+>
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="面包屑">
+      <a href={withBase('/')}>首页</a>
+      <span>/</span>
+      <a href={withBase('knowledge/')}>知识库</a>
+      <span>/</span>
+      <span>{d.category}</span>
+    </nav>
+
+    <div class="article-layout">
+      <aside class="toc" aria-label="文章目录">
+        <h4>目录</h4>
+        {headings
+          .filter((h) => h.depth === 2 || h.depth === 3)
+          .map((h) => (
+            <a href={`#${h.slug}`} data-level={h.depth}>
+              {h.text}
+            </a>
+          ))}
+        {d.updated && (
+          <p class="caption" style="margin-top:1rem;">
+            更新于 {formatDateDots(d.updated)}
+          </p>
+        )}
+      </aside>
+
+      <article>
+        <header class="article-head">
+          <span class="eyebrow eyebrow--accent">{d.category}</span>
+          <h1 class="h1 article-head__title">{d.title}</h1>
+          <p class="lead muted">{d.description}</p>
+          <div class="article-head__meta">
+            <span>{formatDateDots(d.date)}</span>
+            <span>·</span>
+            <span>{site.author}</span>
+            <span>·</span>
+            {d.tags.map((t) => (
+              <span class="tag">{t}</span>
+            ))}
+          </div>
+        </header>
+
+        {d.cover && (
+          <figure class="article-cover">
+            <img
+              src={d.cover.startsWith('/') ? withBase(d.cover.slice(1)) : d.cover}
+              alt={d.title}
+            />
+          </figure>
+        )}
+
+        <div class="prose">
+          <Content />
+        </div>
+
+        <nav class="pager" aria-label="文章导航">
+          {prev ? (
+            <a class="pager__item" href={withBase(`knowledge/${prev.id}/`)}>
+              <span class="pager__label">← 上一篇</span>
+              <span class="pager__title">{prev.data.title}</span>
+            </a>
+          ) : (
+            <span></span>
+          )}
+          {next && (
+            <a class="pager__item pager__item--next" href={withBase(`knowledge/${next.id}/`)}>
+              <span class="pager__label">下一篇 →</span>
+              <span class="pager__title">{next.data.title}</span>
+            </a>
+          )}
+        </nav>
+      </article>
+    </div>
+
+    {related.length > 0 && (
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <span class="section-index">RELATED / 相关阅读</span>
+            <h2 class="h2" style="margin-top:.5rem;">
+              继续探索
+            </h2>
+          </div>
+        </div>
+        <div class="grid-3">
+          {related.map((r) => (
+            <article class="card">
+              <span class="eyebrow eyebrow--accent">{r.data.category}</span>
+              <h3 class="card__title">
+                <a href={withBase(`knowledge/${r.id}/`)}>{r.data.title}</a>
+              </h3>
+              <p class="card__desc">{r.data.description}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+    )}
+  </div>
+</BaseLayout>
+
+<script>
+  // 平滑滚动到目录锚点（考虑 sticky header 偏移）
+  document.querySelectorAll<HTMLAnchorElement>('.toc a[href^="#"]').forEach((a) => {
+    a.addEventListener('click', (e) => {
+      const id = a.getAttribute('href')?.slice(1);
+      const target = id ? document.getElementById(id) : null;
+      if (target) {
+        e.preventDefault();
+        const y = target.getBoundingClientRect().top + window.scrollY - 90;
+        window.scrollTo({ top: y, behavior: 'smooth' });
+      }
+    });
+  });
+</script>

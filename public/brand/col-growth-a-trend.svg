@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" role="img" aria-label="栏目-成长A-趋势">
+  <style>
+    :root{--paper:#F6F4EF;--ink:#222222;--muted:#89867F;--line:#DDD9D1;--accent:#B65C43;--white:#FFFFFF;}
+    .paper{fill:var(--paper);} .ink-s{fill:none;stroke:var(--ink);}
+    .line-s{fill:none;stroke:var(--line);} .muted-s{fill:none;stroke:var(--muted);}
+    .accent-s{fill:none;stroke:var(--accent);} .ink-f{fill:var(--ink);}
+    .accent-f{fill:var(--accent);} .muted-f{fill:var(--muted);} .line-f{fill:var(--line);}
+  </style>
+
+  <rect class="paper" width="100" height="100"/>
+  <polyline class="ink-s" points="20,78 40,60 58,66 80,28" stroke-width="2" stroke-linejoin="round"/>
+  <line class="muted-s" x1="20" y1="84" x2="84" y2="84" stroke-width="1"/>
+  <circle class="ink-f" cx="20" cy="78" r="4"/>
+  <circle class="ink-f" cx="40" cy="60" r="4"/>
+  <circle class="ink-f" cx="58" cy="66" r="4"/>
+  <circle class="accent-f" cx="80" cy="28" r="5"/>
+</svg>

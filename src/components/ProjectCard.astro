@@ -1,0 +1,41 @@
+---
+import { withBase } from '../utils/site';
+
+interface Props {
+  title: string;
+  description: string;
+  href: string;
+  category: string;
+  status: string;
+  cover?: string;
+  stack?: string[];
+}
+
+const { title, description, href, category, status, cover, stack = [] } = Astro.props;
+---
+
+<article class="card">
+  {cover && (
+    <a class="card__cover" href={withBase(href)} tabindex="-1" aria-hidden="true">
+      <img src={cover.startsWith('/') ? withBase(cover.slice(1)) : cover} alt="" loading="lazy" />
+    </a>
+  )}
+  <div class="card__top">
+    <span class="eyebrow eyebrow--accent">{category}</span>
+    <span class:list={['badge', status === '进行中' && 'badge--accent']}>{status}</span>
+  </div>
+  <h3 class="card__title">
+    <a href={withBase(href)}>{title}</a>
+  </h3>
+  <p class="card__desc">{description}</p>
+  <div class="card__foot">
+    <div class="tag-list">
+      {stack.slice(0, 3).map((s) => (
+        <span class="tag">{s}</span>
+      ))}
+    </div>
+    <a class="caption link" href={withBase(href)}>
+      查看 →
+    </a>
+  </div>
+</article>

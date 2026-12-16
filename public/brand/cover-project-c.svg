@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="项目封面C">
+  <style>
+    :root{--paper:#F6F4EF;--ink:#222222;--muted:#89867F;--line:#DDD9D1;--accent:#B65C43;--white:#FFFFFF;}
+    .paper{fill:var(--paper);} .ink-s{fill:none;stroke:var(--ink);}
+    .line-s{fill:none;stroke:var(--line);} .muted-s{fill:none;stroke:var(--muted);}
+    .accent-s{fill:none;stroke:var(--accent);} .ink-f{fill:var(--ink);}
+    .accent-f{fill:var(--accent);} .muted-f{fill:var(--muted);} .line-f{fill:var(--line);}
+  </style>
+
+  <rect class="paper" width="1200" height="675"/>
+  <path class="ink-s" d="M120 585 A 515 515 0 0 1 635 90" stroke-width="2"/>
+  <path class="muted-s" d="M180 585 A 395 395 0 0 1 575 90" stroke-width="1"/>
+  <circle class="accent-f" cx="120" cy="585" r="9"/>
+  <line class="ink-s" x1="70" y1="605" x2="1130" y2="605" stroke-width="2"/>
+  <rect class="line-f" x="940" y="120" width="40" height="40"/>
+  <rect class="muted-f" x="990" y="120" width="40" height="40"/>
+  <rect class="accent-f" x="1040" y="120" width="40" height="40"/>
+</svg>

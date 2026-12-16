@@ -1,0 +1,33 @@
+---
+import { formatShort } from '../utils/date';
+import { withBase } from '../utils/site';
+
+interface Props {
+  title: string;
+  description?: string;
+  href: string;
+  date: Date;
+  category?: string;
+  tags?: string[];
+}
+
+const { title, description = '', href, date, category, tags = [] } = Astro.props;
+---
+
+<article class="list-row">
+  <time class="list-row__date" datetime={date.toISOString().slice(0, 10)}>
+    {formatShort(date)}
+  </time>
+  <div>
+    <h3 class="list-row__title">
+      <a href={withBase(href)}>{title}</a>
+    </h3>
+    {description && <p class="list-row__desc">{description}</p>}
+  </div>
+  <div class="list-row__meta">
+    {category && <span>{category}</span>}
+    {tags.slice(0, 2).map((t) => (
+      <span class="tag">{t}</span>
+    ))}
+  </div>
+</article>

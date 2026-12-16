@@ -1,0 +1,50 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHead from '../../components/PageHead.astro';
+import ArticleRow from '../../components/ArticleRow.astro';
+
+const all = (await getCollection('journal', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+
+const years = Array.from(new Set(all.map((j) => j.data.date.getFullYear())));
+---
+
+<BaseLayout
+  title="个人日志"
+  description="日常思考、阶段复盘与随手记录——比知识库更轻，比朋友圈更正式。"
+  currentPath="journal"
+>
+  <div class="wrap">
+    <PageHead
+      eyebrow="JOURNAL / 日志"
+      title="随手记下正在发生的"
+      description="日常思考、阶段复盘、项目心得与学习感悟。日志不追求完整，只求真实地留下当下的痕迹。"
+    />
+
+    {years.map((year) => (
+      <section class="section" style="border-top:0;">
+        <div class="section-head">
+          <span class="section-index">{year}</span>
+          <span class="caption">
+            {all.filter((j) => j.data.date.getFullYear() === year).length} 篇
+          </span>
+        </div>
+        <div>
+          {all
+            .filter((j) => j.data.date.getFullYear() === year)
+            .map((j) => (
+              <ArticleRow
+                title={j.data.title}
+                description={j.data.description}
+                href={`journal/${j.id}/`}
+                date={j.data.date}
+                tags={j.data.tags}
+              />
+            ))}
+        </div>
+      </section>
+    ))}
+  </div>
+</BaseLayout>

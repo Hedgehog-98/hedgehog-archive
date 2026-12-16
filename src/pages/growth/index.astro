@@ -1,0 +1,73 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHead from '../../components/PageHead.astro';
+
+const all = (await getCollection('growth', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+
+const byYear = Array.from(new Set(all.map((g) => g.data.year))).sort((a, b) => b - a);
+const categoryLabel: Record<string, string> = {
+  里程碑: '里程碑',
+  阶段目标: '阶段目标',
+  年度总结: '年度总结',
+  已完成: '已完成',
+};
+---
+
+<BaseLayout
+  title="成长档案"
+  description="以时间线记录阶段性目标、里程碑与年度总结，看见成长的方向。"
+  currentPath="growth"
+>
+  <div class="wrap">
+    <PageHead
+      eyebrow="GROWTH / 成长"
+      title="把时间变成一条线"
+      description="成长不是突然发生的，而是一连串微小的积累。这里按年份记录重要的节点、完成的目标与阶段性的回顾。"
+    />
+
+    <section class="section" style="border-top:0;">
+      <div class="timeline">
+        {all.map((g) => (
+          <div class="timeline__item">
+            <span class="timeline__year">
+              {g.data.year} · {categoryLabel[g.data.category]}
+            </span>
+            <h3 class="timeline__title">{g.data.title}</h3>
+            <p class="timeline__body">{g.data.description}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <span class="section-index">BY YEAR / 按年份</span>
+      </div>
+      <div class="grid-3">
+        {byYear.map((year) => {
+          const items = all.filter((g) => g.data.year === year);
+          return (
+            <article class="card">
+              <span class="eyebrow eyebrow--accent">{year}</span>
+              <h3 class="card__title">{year} 年</h3>
+              <p class="card__desc">{items.length} 个记录节点</p>
+              <ul style="margin-top:.5rem;">
+                {items.map((g) => (
+                  <li
+                    class="caption"
+                    style="padding-block:.25rem;border-bottom:1px solid var(--line);"
+                  >
+                    {g.data.title}
+                  </li>
+                ))}
+              </ul>
+            </article>
+          );
+        })}
+      </div>
+    </section>
+  </div>
+</BaseLayout>

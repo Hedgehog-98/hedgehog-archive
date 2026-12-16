@@ -1,0 +1,67 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHead from '../../components/PageHead.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+
+const all = (await getCollection('projects', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+
+const categories = ['全部', ...Array.from(new Set(all.map((p) => p.data.category)))];
+---
+
+<BaseLayout
+  title="项目集"
+  description="精选项目与进行中的实验，记录从想法到落地的全过程。"
+  currentPath="projects"
+>
+  <div class="wrap">
+    <PageHead
+      eyebrow="PROJECTS / 项目集"
+      title="把想法变成作品"
+      description="从工具与工程到视觉设计，这里收录了值得展示的项目与实验，以及它们背后的思考。"
+    />
+
+    <div class="filter-bar" data-filter-bar>
+      {categories.map((c, i) => (
+        <button class:list={['tag', i === 0 && 'tag--active']} data-category={c} type="button">
+          {c}
+        </button>
+      ))}
+    </div>
+
+    <div class="grid-2" data-project-grid>
+      {all.map((p) => (
+        <div data-category-item={p.data.category}>
+          <ProjectCard
+            title={p.data.title}
+            description={p.data.description}
+            href={`projects/${p.id}/`}
+            category={p.data.category}
+            status={p.data.status}
+            cover={p.data.cover}
+            stack={p.data.stack}
+          />
+        </div>
+      ))}
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  const bar = document.querySelector('[data-filter-bar]');
+  const buttons = bar?.querySelectorAll('[data-category]');
+  const items = document.querySelectorAll('[data-category-item]');
+  buttons?.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const cat = (btn as HTMLElement).dataset.category;
+      buttons.forEach((b) => b.classList.remove('tag--active'));
+      btn.classList.add('tag--active');
+      items.forEach((item) => {
+        const ic = (item as HTMLElement).dataset.categoryItem;
+        (item as HTMLElement).style.display = !cat || cat === '全部' || ic === cat ? '' : 'none';
+      });
+    });
+  });
+</script>

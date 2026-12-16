@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" role="img" aria-label="栏目-日志B-墨迹">
+  <style>
+    :root{--paper:#F6F4EF;--ink:#222222;--muted:#89867F;--line:#DDD9D1;--accent:#B65C43;--white:#FFFFFF;}
+    .paper{fill:var(--paper);} .ink-s{fill:none;stroke:var(--ink);}
+    .line-s{fill:none;stroke:var(--line);} .muted-s{fill:none;stroke:var(--muted);}
+    .accent-s{fill:none;stroke:var(--accent);} .ink-f{fill:var(--ink);}
+    .accent-f{fill:var(--accent);} .muted-f{fill:var(--muted);} .line-f{fill:var(--line);}
+  </style>
+
+  <rect class="paper" width="100" height="100"/>
+  <path class="ink-s" d="M22 64 C34 44 46 84 58 60 C66 44 74 60 80 50" stroke-width="2"/>
+  <line class="accent-s" x1="22" y1="80" x2="80" y2="80" stroke-width="2"/>
+  <circle class="ink-f" cx="22" cy="64" r="4"/>
+  <circle class="accent-f" cx="80" cy="50" r="4"/>
+</svg>

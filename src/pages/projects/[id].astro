@@ -1,0 +1,93 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { withBase } from '../../utils/site';
+import { formatDateDots } from '../../utils/date';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('projects', ({ data }) => !data.draft);
+  return entries.map((entry) => ({
+    params: { id: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+
+const all = (await getCollection('projects', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+const idx = all.findIndex((p) => p.id === entry.id);
+const prev = idx > 0 ? all[idx - 1] : undefined;
+const next = idx < all.length - 1 ? all[idx + 1] : undefined;
+---
+
+<BaseLayout title={d.title} description={d.description} currentPath={`projects/${entry.id}`}>
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="面包屑">
+      <a href={withBase('/')}>首页</a>
+      <span>/</span>
+      <a href={withBase('projects/')}>项目集</a>
+      <span>/</span>
+      <span>{d.title}</span>
+    </nav>
+
+    <article>
+      <header class="article-head">
+        <div style="display:flex;gap:.75rem;align-items:center;flex-wrap:wrap;">
+          <span class="eyebrow eyebrow--accent">{d.category}</span>
+          <span class:list={['badge', d.status === '进行中' && 'badge--accent']}>{d.status}</span>
+        </div>
+        <h1 class="h1 article-head__title">{d.title}</h1>
+        <p class="lead muted">{d.description}</p>
+        <div class="article-head__meta">
+          <span>{formatDateDots(d.date)}</span>
+          {d.stack.length > 0 && <span>·</span>}
+          {d.stack.map((s) => (
+            <span class="tag">{s}</span>
+          ))}
+        </div>
+      </header>
+
+      {d.cover && (
+        <figure class="article-cover">
+          <img src={d.cover.startsWith('/') ? withBase(d.cover.slice(1)) : d.cover} alt={d.title} />
+        </figure>
+      )}
+
+      <div class="prose wrap-narrow" style="margin-inline:0;">
+        <Content />
+      </div>
+
+      {d.link && (
+        <p style="margin-top:2rem;">
+          <a class="btn btn--accent" href={d.link} target="_blank" rel="noopener noreferrer">
+            访问项目
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M18 13v6H5V6h6M15 3h6v6M10 14 21 3"></path>
+            </svg>
+          </a>
+        </p>
+      )}
+    </article>
+
+    <nav class="pager" aria-label="项目导航">
+      {prev ? (
+        <a class="pager__item" href={withBase(`projects/${prev.id}/`)}>
+          <span class="pager__label">← 上一个项目</span>
+          <span class="pager__title">{prev.data.title}</span>
+        </a>
+      ) : (
+        <span></span>
+      )}
+      {next && (
+        <a class="pager__item pager__item--next" href={withBase(`projects/${next.id}/`)}>
+          <span class="pager__label">下一个项目 →</span>
+          <span class="pager__title">{next.data.title}</span>
+        </a>
+      )}
+    </nav>
+  </div>
+</BaseLayout>

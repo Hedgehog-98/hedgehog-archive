@@ -1,0 +1,15 @@
+/** @type {import("prettier").Config} */
+const config = {
+  plugins: ['prettier-plugin-astro'],
+  overrides: [
+    {
+      files: '*.astro',
+      options: { parser: 'astro' },
+    },
+  ],
+  printWidth: 100,
+  singleQuote: true,
+  semi: true,
+};
+
+export default config;

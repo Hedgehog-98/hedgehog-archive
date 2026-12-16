@@ -1,0 +1,75 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { withBase } from '../../utils/site';
+import { formatLong } from '../../utils/date';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('journal', ({ data }) => !data.draft);
+  return entries.map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+
+const all = (await getCollection('journal', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+const idx = all.findIndex((p) => p.id === entry.id);
+const prev = idx > 0 ? all[idx - 1] : undefined;
+const next = idx < all.length - 1 ? all[idx + 1] : undefined;
+---
+
+<BaseLayout
+  title={d.title}
+  description={d.description || d.title}
+  currentPath={`journal/${entry.id}`}
+>
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="面包屑">
+      <a href={withBase('/')}>首页</a>
+      <span>/</span>
+      <a href={withBase('journal/')}>日志</a>
+      <span>/</span>
+      <span>{formatLong(d.date)}</span>
+    </nav>
+
+    <article class="wrap-narrow" style="margin-inline:0;">
+      <header class="article-head">
+        <div style="display:flex;gap:.75rem;align-items:center;flex-wrap:wrap;">
+          <span class="eyebrow eyebrow--accent">FIELD NOTE</span>
+          {d.mood && <span class="badge badge--accent">{d.mood}</span>}
+        </div>
+        <h1 class="h1 article-head__title">{d.title}</h1>
+        <div class="article-head__meta">
+          <span>{formatLong(d.date)}</span>
+          {d.tags.map((t) => (
+            <span class="tag">{t}</span>
+          ))}
+        </div>
+      </header>
+
+      <div class="prose">
+        <Content />
+      </div>
+
+      <nav class="pager" aria-label="日志导航">
+        {prev ? (
+          <a class="pager__item" href={withBase(`journal/${prev.id}/`)}>
+            <span class="pager__label">← 更早</span>
+            <span class="pager__title">{prev.data.title}</span>
+          </a>
+        ) : (
+          <span></span>
+        )}
+        {next && (
+          <a class="pager__item pager__item--next" href={withBase(`journal/${next.id}/`)}>
+            <span class="pager__label">更新 →</span>
+            <span class="pager__title">{next.data.title}</span>
+          </a>
+        )}
+      </nav>
+    </article>
+  </div>
+</BaseLayout>

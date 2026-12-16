@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 170" width="1200" height="170" role="img" aria-label="时间轴C-里程碑">
+  <style>
+    :root{--paper:#F6F4EF;--ink:#222222;--muted:#89867F;--line:#DDD9D1;--accent:#B65C43;--white:#FFFFFF;}
+    .paper{fill:var(--paper);} .ink-s{fill:none;stroke:var(--ink);}
+    .line-s{fill:none;stroke:var(--line);} .muted-s{fill:none;stroke:var(--muted);}
+    .accent-s{fill:none;stroke:var(--accent);} .ink-f{fill:var(--ink);}
+    .accent-f{fill:var(--accent);} .muted-f{fill:var(--muted);} .line-f{fill:var(--line);}
+  </style>
+
+  <rect class="paper" width="1200" height="170"/>
+  <line class="ink-s" x1="120" y1="90" x2="1080" y2="90" stroke-width="2"/>
+  <polygon class="ink-f" points="200,70 216,90 200,110 184,90"/>
+  <line class="line-s" x1="200" y1="40" x2="200" y2="66" stroke-width="1"/>
+  <polygon class="ink-f" points="500,70 516,90 500,110 484,90"/>
+  <line class="line-s" x1="500" y1="40" x2="500" y2="66" stroke-width="1"/>
+  <polygon class="accent-f" points="800,70 816,90 800,110 784,90"/>
+  <line class="line-s" x1="800" y1="40" x2="800" y2="66" stroke-width="1"/>
+  <polygon class="ink-f" points="1050,70 1066,90 1050,110 1034,90"/>
+  <line class="line-s" x1="1050" y1="40" x2="1050" y2="66" stroke-width="1"/>
+
+</svg>

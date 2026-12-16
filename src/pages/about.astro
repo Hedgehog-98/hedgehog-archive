@@ -1,0 +1,87 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHead from '../components/PageHead.astro';
+import { withBase } from '../utils/site';
+---
+
+<BaseLayout
+  title="关于我"
+  description="关于 Hedgehog Archive 与它背后的人：一名前端工程师，思考、创造、记录、成长。"
+  currentPath="about"
+>
+  <div class="wrap">
+    <PageHead
+      eyebrow="ABOUT / 关于"
+      title="关于我与这座档案馆"
+      description="技术提供实现能力，设计提供判断标准。这里记录一个人如何持续思考、创造、记录与成长。"
+    />
+
+    <section class="section" style="border-top:0;">
+      <div class="about-grid">
+        <div>
+          <span class="eyebrow eyebrow--accent">PROFILE</span>
+          <h2 class="h2" style="margin-block:.75rem 1.5rem;">
+            一名前端工程师，
+            <br />
+            也是一个长期记录者。
+          </h2>
+          <p class="prose" style="max-width:46ch;">
+            我关注前端工程与产品设计，相信可靠的技术与耐看的审美并不矛盾。日常在代码、文档与各种想法之间穿梭，习惯把值得留存的东西整理成结构化的记录。
+          </p>
+          <p class="muted" style="margin-top:1rem;max-width:46ch;">
+            这座档案馆是我对外展示能力、审美与思考方式的窗口，也是持续沉淀知识的长期空间。
+          </p>
+          <dl class="fact-list" style="margin-top:1.5rem;">
+            <dt>主线</dt>
+            <dd>前端工程 · TypeScript · 工程化</dd>
+            <dt>兴趣</dt>
+            <dd>产品设计 · 视觉审美 · 效率工具</dd>
+            <dt>方法</dt>
+            <dd>Think · Build · Document · Grow</dd>
+            <dt>坐标</dt>
+            <dd>广州</dd>
+          </dl>
+        </div>
+        <div class="about-portrait">
+          <img src={withBase('logo/hedgehog-mark-raw.svg')} alt="刺猬品牌标志" />
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <span class="section-index">01 / BELIEFS</span>
+      </div>
+      <div class="grid-2">
+        <article class="card">
+          <span class="eyebrow eyebrow--accent">01</span>
+          <h3 class="card__title">内容先于形式</h3>
+          <p class="card__desc">
+            工具会变、框架会旧，但清晰的结构和可靠的记录能穿过时间。先把内容说清楚，再谈呈现。
+          </p>
+        </article>
+        <article class="card">
+          <span class="eyebrow eyebrow--accent">02</span>
+          <h3 class="card__title">克制是一种能力</h3>
+          <p class="card__desc">
+            在什么都想加的时代，知道什么不该加更重要。留白、细线、清晰的层级，比堆砌更接近本质。
+          </p>
+        </article>
+        <article class="card">
+          <span class="eyebrow eyebrow--accent">03</span>
+          <h3 class="card__title">公开与私人分离</h3>
+          <p class="card__desc">
+            分享有价值的部分，同时严格保护私人内容。安全感来自物理隔离，而不是前端的一行隐藏样式。
+          </p>
+        </article>
+        <article class="card">
+          <span class="eyebrow eyebrow--accent">04</span>
+          <h3 class="card__title">长期主义</h3>
+          <p class="card__desc">
+            不追求一次性的完美，而是建立一个能持续维护、逐步生长的系统。慢慢来，但不停下。
+          </p>
+        </article>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
