@@ -49,7 +49,7 @@ export default function CountUp({ value, label }: Props) {
 
   return (
     <div class="hero__meta-item">
-      <span class="hero__meta-num" ref={ref} aria-label={`${value}`}>
+      <span class="hero__meta-num" ref={ref} role="img" aria-label={`${value}`}>
         {text}
       </span>
       <span class="caption">{label}</span>

@@ -66,11 +66,15 @@ function isActive(href: string): boolean {
 </header>
 
 <script>
-  const toggle = document.getElementById('nav-toggle');
-  const nav = document.getElementById('primary-nav');
-  toggle?.addEventListener('click', () => {
-    const open = nav?.classList.toggle('nav--open');
-    toggle.setAttribute('aria-expanded', String(Boolean(open)));
-    toggle.setAttribute('aria-label', open ? '关闭菜单' : '打开菜单');
+  // 兼容 Astro View Transitions：astro:page-load 首次加载与每次软导航后都会触发。
+  // Header 未使用 transition:persist，导航后 DOM 会整体替换，需重新绑定 toggle。
+  document.addEventListener('astro:page-load', () => {
+    const toggle = document.getElementById('nav-toggle');
+    const nav = document.getElementById('primary-nav');
+    toggle?.addEventListener('click', () => {
+      const open = nav?.classList.toggle('nav--open');
+      toggle.setAttribute('aria-expanded', String(Boolean(open)));
+      toggle.setAttribute('aria-label', open ? '关闭菜单' : '打开菜单');
+    });
   });
 </script>

@@ -54,10 +54,11 @@ const ogImageUrl = ogImage ? new URL(ogImage.replace(/^\//, ''), Astro.site).hre
     {ogImageUrl && <meta name="twitter:image" content={ogImageUrl} />}
   </head>
   <body>
+    <a class="skip-link" href="#main">跳到主内容</a>
     <div data-pagefind-ignore transition:animate="fade">
       <Header currentPath={currentPath} />
     </div>
-    <main data-pagefind-body transition:animate="fade">
+    <main id="main" data-pagefind-body transition:animate="fade">
       <slot />
     </main>
     <div data-pagefind-ignore transition:persist="site-footer">

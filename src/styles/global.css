@@ -56,6 +56,30 @@ ol {
   color: var(--surface);
 }
 
+/* Keyboard focus — WCAG 2.4.7（仅键盘可见，鼠标点击不显示） */
+:focus-visible {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: 3px;
+}
+/* skip link：默认移出视口，聚焦时滑入 */
+.skip-link {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  transform: translateY(-120%);
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  padding: 0.75rem 1.25rem;
+  border: var(--rule-strong) solid var(--ink);
+  transition: transform 0.2s var(--ease);
+}
+.skip-link:focus {
+  transform: translateY(0);
+}
+
 /* ============================================================
    Layout primitives
    ============================================================ */
@@ -88,7 +112,7 @@ ol {
 .section-index {
   font-family: var(--font-mono);
   font-size: var(--fs-caption);
-  color: var(--accent);
+  color: var(--accent-ink);
   letter-spacing: 0.08em;
 }
 
@@ -128,10 +152,10 @@ ol {
   color: var(--muted);
 }
 .eyebrow--accent {
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 .lead {
-  font-size: 1.25rem;
+  font-size: var(--fs-lead);
   line-height: 1.6;
   color: var(--ink);
 }
@@ -158,7 +182,7 @@ ol {
 }
 .link:hover {
   border-color: var(--accent);
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 
 /* ============================================================
@@ -198,12 +222,12 @@ ol {
 }
 .brand__name {
   font-family: var(--font-sans);
-  font-size: 0.95rem;
+  font-size: var(--fs-brand);
   letter-spacing: 0.16em;
 }
 .brand__sub {
   font-family: var(--font-mono);
-  font-size: 0.6rem;
+  font-size: var(--fs-micro);
   letter-spacing: 0.28em;
   color: var(--muted);
   margin-top: 3px;
@@ -240,13 +264,14 @@ ol {
   color: var(--muted);
   border: var(--rule-thin) solid var(--line);
   padding: 0.35rem 0.7rem;
+  min-height: 44px;
   transition:
     border-color 0.2s var(--ease),
     color 0.2s var(--ease);
 }
 .nav__search:hover {
   border-color: var(--accent);
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 .nav__toggle {
   display: none;
@@ -254,6 +279,10 @@ ol {
   border: 0;
   cursor: pointer;
   padding: 0.5rem;
+  min-width: 44px;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
   color: var(--ink);
 }
 .nav__toggle svg {
@@ -300,7 +329,7 @@ ol {
   line-height: 1;
 }
 .site-footer__wordmark .caption {
-  font-size: 0.6rem;
+  font-size: var(--fs-micro);
   letter-spacing: 0.24em;
   margin-top: 5px;
 }
@@ -327,7 +356,7 @@ ol {
   color: var(--ink);
 }
 .site-footer__col a:hover {
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 .site-footer__bottom {
   border-top: var(--rule-thin) solid var(--line);
@@ -380,7 +409,7 @@ ol {
   transition: color 0.2s var(--ease);
 }
 .island-clock:hover {
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 .island-clock__dot {
   width: 6px;
@@ -567,7 +596,7 @@ ol {
   left: 20px;
   bottom: 18px;
   font-family: var(--font-serif);
-  font-size: 0.95rem;
+  font-size: var(--fs-brand);
   font-weight: 600;
   letter-spacing: 0.14em;
   line-height: 1.15;
@@ -601,16 +630,16 @@ ol {
   color: var(--paper);
 }
 .btn--solid:hover {
-  background: var(--accent);
+  background: var(--accent-ink);
   border-color: var(--accent);
   color: var(--surface);
 }
 .btn--accent {
   border-color: var(--accent);
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 .btn--accent:hover {
-  background: var(--accent);
+  background: var(--accent-ink);
   color: var(--surface);
 }
 .btn svg {
@@ -678,7 +707,7 @@ ol {
   border-top: var(--rule-thin) solid var(--line);
 }
 .card__foot .tag {
-  font-size: 0.68rem;
+  font-size: var(--fs-tag);
   border-color: transparent;
   padding-inline: 0;
   background: transparent;
@@ -717,21 +746,22 @@ ol {
   align-items: start;
   padding-block: 1.05rem;
   border-bottom: var(--rule-thin) solid var(--line);
+  /* 仅过渡绘制属性，避免 padding 布局属性触发重排 */
   transition:
-    padding-inline 0.2s var(--ease),
-    background 0.2s var(--ease);
+    background 0.2s var(--ease),
+    box-shadow 0.2s var(--ease);
 }
 .list-row:first-child {
   border-top: var(--rule-strong) solid var(--ink);
 }
 .list-row:hover {
-  padding-inline: 0.5rem;
   background: var(--card);
+  box-shadow: inset var(--rule-accent) 0 0 0 var(--accent);
 }
 .list-row__date {
   font-family: var(--font-mono);
   font-size: var(--fs-caption);
-  color: var(--accent);
+  color: var(--accent-ink);
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.02em;
   padding-top: 0.2rem;
@@ -743,7 +773,7 @@ ol {
   line-height: 1.3;
 }
 .list-row__title:hover {
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 .list-row__desc {
   font-size: var(--fs-small);
@@ -762,7 +792,7 @@ ol {
   padding-top: 0.2rem;
 }
 .list-row__meta .tag {
-  font-size: 0.68rem;
+  font-size: var(--fs-tag);
 }
 
 /* ============================================================
@@ -781,7 +811,7 @@ ol {
 .tag:hover,
 .tag--active {
   border-color: var(--accent);
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 .badge {
   display: inline-flex;
@@ -802,7 +832,7 @@ ol {
 }
 .badge--accent {
   border-color: var(--accent);
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 .badge--accent::before {
   background: var(--accent);
@@ -854,7 +884,7 @@ ol {
 .timeline__year {
   font-family: var(--font-mono);
   font-size: var(--fs-caption);
-  color: var(--accent);
+  color: var(--accent-ink);
   letter-spacing: 0.08em;
 }
 .timeline__title {
@@ -921,7 +951,7 @@ ol {
   line-height: 1.3;
 }
 .journal-entry__title a:hover {
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 .journal__status::before {
   background: var(--accent);
@@ -955,7 +985,7 @@ ol {
   margin-block: var(--sp-2);
 }
 .prose a {
-  color: var(--accent);
+  color: var(--accent-ink);
   border-bottom: var(--rule-thin) solid var(--accent);
 }
 .prose ul,
@@ -1125,7 +1155,7 @@ ol {
   font-weight: 600;
 }
 .pager__item:hover .pager__title {
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 
 .breadcrumb {
@@ -1138,7 +1168,7 @@ ol {
   margin-bottom: var(--sp-3);
 }
 .breadcrumb a:hover {
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 
 /* ============================================================
@@ -1205,6 +1235,12 @@ ol {
   border: var(--rule-strong) solid var(--ink);
   padding: 0.4rem 0.8rem;
   margin-bottom: var(--sp-4);
+  transition: border-color 0.2s var(--ease);
+}
+/* 输入框移除原生 outline，由容器 :focus-within 提供焦点反馈 */
+.search-box:focus-within {
+  border-color: var(--accent-ink);
+  box-shadow: inset 0 0 0 1px var(--accent-ink);
 }
 .search-box input {
   flex: 1;
@@ -1229,7 +1265,7 @@ ol {
   font-weight: 600;
 }
 .search-result__title:hover {
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 .search-result__excerpt {
   color: var(--muted);
@@ -1239,7 +1275,7 @@ ol {
 }
 .search-result__excerpt mark {
   background: transparent;
-  color: var(--accent);
+  color: var(--accent-ink);
   font-weight: 600;
 }
 .search-empty {
@@ -1351,7 +1387,7 @@ ol {
     display: none;
   }
   .journal-entry__date {
-    color: var(--accent);
+    color: var(--accent-ink);
   }
   .site-footer__top {
     grid-template-columns: 1fr;
