@@ -1258,8 +1258,23 @@ ol {
   aspect-ratio: 4 / 5;
   margin: 0;
   border: var(--rule-thin) solid var(--line);
-  background: var(--card);
+  /* 与 hedgehog-master.svg 内嵌嘴部填充 #F5F4ED 对齐，消除负形色差 */
+  background: var(--paper);
   overflow: hidden;
+}
+/* 左侧测量刻度 — 强化档案/图纸语义，同时给标志区制造视觉节拍 */
+.plate-ruler {
+  position: absolute;
+  z-index: 1;
+  left: 14px;
+  top: 22%;
+  width: 8px;
+  height: 48%;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    var(--line) 0 1px,
+    transparent 1px 12px
+  );
 }
 .plate-grid {
   position: absolute;
@@ -1325,8 +1340,8 @@ ol {
   position: absolute;
   z-index: 3;
   font-family: var(--font-mono);
-  font-size: var(--fs-micro);
-  letter-spacing: 0.12em;
+  font-size: var(--fs-caption);
+  letter-spacing: 0.1em;
   color: var(--muted);
 }
 .plate-tag--tl {
@@ -1362,15 +1377,17 @@ ol {
 .plate-caption__name {
   font-family: var(--font-mono);
   font-size: var(--fs-caption);
-  letter-spacing: 0.14em;
+  letter-spacing: 0.1em;
   color: var(--ink);
+  white-space: nowrap;
 }
 .plate-caption__meta {
   font-family: var(--font-mono);
-  font-size: var(--fs-micro);
-  letter-spacing: 0.06em;
+  font-size: var(--fs-label);
+  letter-spacing: 0.03em;
   color: var(--muted);
   text-align: right;
+  white-space: nowrap;
 }
 
 /* ============================================================
